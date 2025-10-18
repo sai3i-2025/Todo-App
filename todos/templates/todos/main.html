@@ -1,0 +1,30 @@
+   {% extends 'todos/base.html' %}
+   {%block content%}
+   <main>
+        <form method="POST" action="{% url 'create-task' %}" class="task-form">
+            {% csrf_token %}
+            <input type="text" name="title" placeholder="Add new Task ..." required/>
+            <button type="submit" class="add-btn">Add</button>
+        </form>
+
+        <form method="GET" action="{% url 'task-list' %}" class="search-form">
+            <input type="text" name="search" placeholder="Search for a task ..."/>
+            <button class="search-btn">Search</button>
+        </form>
+
+        <ul class="task-list">
+            {% for task in tasks %}
+                {% if not task.complete %}
+                <li>
+                    <span>{{ task.title }}</span>
+                    <a href="{% url 'update-task' task.id %}" class="edit-btn">Edit</a>
+                    <form method="POST" action="{% url 'delete-task' task.id %}" class="delete-form">
+                        {% csrf_token %}
+                        <button type="submit" class="delete-btn">Delete</button>
+                    </form>
+                </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </main>
+    {% endblock%}
